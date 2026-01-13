@@ -1,0 +1,4 @@
+Example targets:
+- google.com              → LOCAL_OK
+- dtdcair.com              → PROXY_REQUIRED
+- dtdcfranchisepartner.online → BLOCKED
