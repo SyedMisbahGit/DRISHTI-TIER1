@@ -1,7 +1,7 @@
 # DRISHTI-TIER1
 
-**DRISHTI-TIER1** is a defensive threat-hunting framework designed to identify
-**network-based access discrimination** and **victim-visible runtime behavior**
+**DRISHTI-TIER1** is a defensive threat-hunting framework designed to identify  
+**network-based access discrimination** and **victim-visible runtime behavior**  
 commonly used by phishing, impersonation, and fraud infrastructure.
 
 This project focuses on **observation, not exploitation**.
@@ -17,7 +17,8 @@ During phishing and impersonation investigations, defenders frequently face:
 - Different runtime behavior depending on access path
 - TLS / access-layer manipulation invisible to defenders
 
-**DRISHTI-TIER1** solves this by:
+**DRISHTI-TIER1** addresses this by:
+
 - Explicitly identifying *which network path works*
 - Observing *what a real victim would see*
 - Doing so **without modifying system networking**
@@ -27,11 +28,14 @@ During phishing and impersonation investigations, defenders frequently face:
 ## Core Components
 
 ### 🔍 DARSH (Access Path Determination)
+
 Determines which network identity is accepted by a target:
+
 - Investigator (local)
 - Victim-like (proxy)
 
-Outputs a **clear verdict**:
+Produces a clear verdict:
+
 - `LOCAL_OK`
 - `PROXY_REQUIRED`
 - `BLOCKED`
@@ -39,21 +43,24 @@ Outputs a **clear verdict**:
 ---
 
 ### 👁️ DRISHTI (Victim-Path Observation)
-Observes **runtime behavior** from each access path:
+
+Observes **runtime behavior** from each access path, including:
+
 - Final navigation
 - Victim-only POST activity
 - TLS / access-layer failures
-- Network-dependent differences
+- Network-dependent behavioral differences
 
 ---
 
 ### 🧤 Tier-1 (Orchestration Layer)
-Tier-1 automates the full flow:
+
+Tier-1 automates the full investigation flow:
 
 1. Run **DARSH**
 2. Explicitly state which access path works
 3. Identify the **working egress IP**
-4. Run **DRISHTI** under both contexts
+4. Run **DRISHTI** under both network contexts
 5. Compare behaviors
 6. Produce a defensible conclusion
 
@@ -61,34 +68,35 @@ Tier-1 automates the full flow:
 
 ## Repository Structure
 
+```text
 DRISHTI-TIER1/
-├── tier1.py # Tier-1 entrypoint
+├── tier1.py              # Tier-1 entrypoint
 │
 ├── core/
-│ ├── darsh.py # Access-path determination
-│ └── drishti.py # Victim-path observer
+│   ├── darsh.py          # Access-path determination
+│   └── drishti.py        # Victim-path observer
 │
 ├── docs/
-│ └── architecture.md # Design rationale
+│   └── architecture.md  # Design rationale
 │
 ├── examples/
-│ └── example-run.txt # Sample Tier-1 output
+│   └── example-run.md   # Sample Tier-1 output
 │
 └── README.md
 
+How to Run
+Requirements
 
----
+    Python 3.10+
 
-## How to Run
+    Playwright (Chromium)
 
-### Requirements
-- Python 3.10+
-- Playwright (Chromium)
-- Internet access
-- Proxy credentials (victim-like network)
+    Internet access
 
-### Install dependencies
-```bash
+    Proxy credentials (victim-like network)
+
+Install Dependencies
+
 pip install playwright requests
 playwright install chromium
 
@@ -121,7 +129,7 @@ Working Access Path:
 • Investigator IP : NOT accepted
 • Victim-like IP  : NOT accepted
 
-➡ Tier-1 ends safely
+➡ Tier-1 ends safely with no viable access path
 What Tier-1 Does NOT Do
 
     ❌ No exploitation
